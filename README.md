@@ -1,6 +1,6 @@
 # blood-s3fifo (`s3fifo`)
 
-Pure-[Blood](https://github.com/anomalyco/blood) (`caps: []`, zero runtime dependencies, zero FFI) **16-shard S3-FIFO** scan-resistant block cache, aligned range coalescer, singleflight deduplicator, and capability-typed `ObjectStore` VFS abstraction.
+Pure-[Blood](https://github.com/anomalyco/blood) (`caps: [.Clock, .Scheduler]`, zero runtime dependencies, zero FFI) **16-shard S3-FIFO** scan-resistant block cache, aligned range coalescer, singleflight deduplicator, and capability-typed `ObjectStore` VFS abstraction.
 
 ## Features
 
@@ -17,13 +17,13 @@ Pure-[Blood](https://github.com/anomalyco/blood) (`caps: []`, zero runtime depen
 Add `s3fifo` to your Blood package (targets Blood `v0.0.19`):
 
 ```sh
-blood pkg add --name s3fifo github:adonm/blood-s3fifo@v0.1.0
+blood pkg add --name s3fifo github:adonm/blood-s3fifo@v0.1.1
 ```
 
 Or add the dependency directly in `package.blood`:
 
 ```blood
-deps: [Dep { name: "s3fifo", source: .Git { url: "https://github.com/adonm/blood-s3fifo.git", tag: "v0.1.0" } }]
+deps: [Dep { name: "s3fifo", source: .Git { url: "https://github.com/adonm/blood-s3fifo.git", tag: "v0.1.1" }, caps: [.Clock, .Scheduler] }]
 ```
 
 ## Usage

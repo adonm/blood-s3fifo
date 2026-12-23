@@ -1,7 +1,7 @@
 Package {
     name: "s3fifo"
-    version: "0.1.0"
-    caps: []
-    test_caps: [.Scheduler]
+    version: "0.1.1"
+    caps: [.Clock, .Scheduler]
+    test_caps: [.Clock, .Scheduler]
     test_deps: [Dep { name: "verify", source: .Blood }]
 }
